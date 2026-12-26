@@ -122,7 +122,7 @@ export const runAgent: RunAgent = async (req) => {
       } else if (m.type === 'result') {
         const spent = cost(m.total_cost_usd);
         if (m.subtype !== 'success') {
-          const why = m.subtype === 'error_max_budget_usd' ? `The $${req.budgetUsd.toFixed(2)} budget ran out` : `${m.subtype}: ${m.errors.join('; ')}`;
+          const why = m.subtype === 'error_max_budget_usd' ? `The task's remaining budget ran out (~$${req.budgetUsd.toFixed(2)} API value)` : `${m.subtype}: ${m.errors.join('; ')}`;
           throw new AgentError(why, spent);
         }
         if (m.is_error) throw new AgentError(m.result, spent);

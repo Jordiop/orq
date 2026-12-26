@@ -33,7 +33,8 @@ const STATUS: Record<Task['status'], string> = {
 };
 const dim = (s: string) => styleText('dim', s);
 const bold = (s: string) => styleText('bold', s);
-const usd = (n: number) => `$${n.toFixed(2)}`;
+/** The SDK reports usage at API prices; with a subscription it is not a charge. */
+const usd = (n: number) => `~$${n.toFixed(2)} API value`;
 
 const printCheck = (c: CheckResult) => console.log(`    ${c.ok ? styleText('green', 'ok') : c.preexisting ? styleText('yellow', 'already failing') : styleText('red', 'failed')} ${c.command}`);
 
@@ -165,7 +166,7 @@ async function main() {
     case 'list':
       for (const t of store.list()) {
         const stale = !isResting(t.status) && !store.isLive(t.id);
-        console.log(`${t.id}  ${(stale ? 'interrupted' : STATUS[t.status]).padEnd(20)} ${usd(t.costUsd).padStart(8)}  ${t.triage?.title ?? t.prompt.slice(0, 70)}`);
+        console.log(`${t.id}  ${(stale ? 'interrupted' : STATUS[t.status]).padEnd(20)} ${usd(t.costUsd).padStart(16)}  ${t.triage?.title ?? t.prompt.slice(0, 70)}`);
       }
       return;
     case 'show': {
@@ -192,7 +193,7 @@ async function main() {
       return console.log(kept.length ? `Could not remove:\n${kept.join('\n')}` : 'Worktrees removed. The branches are still in each repo.');
     }
     default: {
-      // A single word is almost always a mistyped command, and a task costs money.
+      // A single word is almost always a mistyped command, and a task uses up quota.
       if (positionals.length === 1 && !/\s/.test(cmd)) throw new Error(`Unknown command: ${cmd}. Use orq --help`);
       return go(engine.create(positionals.join(' '), values.always ? 'always' : undefined).id);
     }

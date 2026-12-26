@@ -1,5 +1,5 @@
 {
-  "name": "ai-orchestrator",
+  "name": "orq",
   "version": "0.1.0",
   "private": true,
   "type": "module",

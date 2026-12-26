@@ -101,7 +101,7 @@ const DEPTH = { trivial: 'trivial', standard: 'standard', deep: 'deep' };
 const STEP = { pending: 'pending', running: 'running', done: 'done', failed: 'failed', skipped: 'skipped' };
 const label = (t) => t.interrupted ? 'Interrupted' : (t.asks.length ?? t.asks) ? 'An agent needs permission' : STATUS[t.status];
 const tone = (t) => (t.asks.length ?? t.asks) || ['needs_input', 'awaiting_approval', 'issues'].includes(t.status) ? 'call' : t.status === 'failed' || t.interrupted ? 'bad' : t.status === 'done' ? 'good' : '';
-const usd = (n) => '$' + n.toFixed(2);
+const usd = (n) => `~$${n.toFixed(2)} API value`;
 
 let current = location.hash.slice(1), seen = 0, lastTask = '', lastList = '', lastReply = '', timer;
 const fail = (m) => { const e = $('#error'); e.textContent = m; e.hidden = false; clearTimeout(timer); timer = setTimeout(() => e.hidden = true, 7000); };

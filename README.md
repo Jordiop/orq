@@ -102,6 +102,12 @@ orq detects checks for Node, Rust and Go projects. For anything else, define the
 - Dependencies are installed with each repo's `setup`. Your command must start and stop any services it needs.
 - The copies leave out files that git ignores, such as `.env`. Pass test settings in the command or the environment.
 
+### Usage and budgets
+
+orq runs on your Claude Code session. With a subscription, tasks count towards your plan's usage limits; with `ANTHROPIC_API_KEY`, they are billed as API usage.
+
+Amounts such as `~$0.26 API value` estimate what the usage would cost at API prices. With a subscription they are not a charge, although extra usage may be billed if your plan has it enabled. `budgetUsd` is measured the same way, so it still stops a task that runs too long.
+
 ## Safety and limits
 
 - **It is not a sandbox.** Commands run on your machine under Claude Code's auto permission mode. Extra rules block common ways to push, publish or deploy, and stop the edit tools from writing outside the worktree. A shell command could still get around them.

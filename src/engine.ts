@@ -204,7 +204,7 @@ export class Engine {
     const { task, signal } = run;
     const { effort, budgetUsd } = this.policy(task);
     const left = budgetUsd - task.costUsd;
-    if (left <= 0.01) throw new AgentError(`The task used up its $${budgetUsd} budget. Raise it in the configuration and retry.`);
+    if (left <= 0.01) throw new AgentError(`The task used up its budget (~$${budgetUsd} API value). Raise it in the configuration and retry.`);
     try {
       const res = await this.agent<z.infer<S>>({
         ...req, schema: req.schema as z.ZodType<z.infer<S>>, model: this.config.model, effort, budgetUsd: left, signal,
